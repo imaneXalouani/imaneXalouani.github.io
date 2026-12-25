@@ -135,6 +135,7 @@ h1 .ln:nth-child(2) span{animation-delay:.12s}
 .metric{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass)}
 .metric b{display:block;font-family:var(--f-disp);font-size:22px;line-height:1.1;white-space:nowrap}
 .metric span{font-size:13px;color:var(--muted)}
+.metric b span{font-size:inherit;color:inherit}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags>span{font:500 12.5px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
 .plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -149,7 +150,7 @@ h1 .ln:nth-child(2) span{animation-delay:.12s}
 .bar span{flex:1;text-align:center;font:500 12px var(--f-mono);color:var(--dim);margin-right:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .screen{position:relative;aspect-ratio:16/10.3;overflow:hidden;border-radius:0 0 15px 15px;background:#0b0912;cursor:zoom-in}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 7s ease-out}
-.screen img.fit{object-fit:contain;background:#fff}
+.screen img.fit{object-fit:contain;object-position:center;background:#fff}
 .screen img.on{opacity:1;transform:scale(1)}
 .zoom{position:absolute;right:12px;bottom:12px;padding:6px 11px;border-radius:999px;background:rgba(7,6,13,.75);backdrop-filter:blur(6px);font-size:12px;font-weight:600;opacity:0;transition:opacity .25s}
 .screen:hover .zoom{opacity:1}
@@ -244,6 +245,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 dialog{margin:auto;border:0;background:transparent;max-width:min(1300px,94vw);max-height:92vh;padding:0;color:var(--ink)}
 dialog::backdrop{background:rgba(5,3,10,.88);backdrop-filter:blur(6px)}
 dialog img{max-height:84vh;width:auto;margin:0 auto;border-radius:12px;border:1px solid var(--line)}
+dialog video{display:block;width:min(1200px,92vw);max-height:86vh;border-radius:12px;border:1px solid var(--line);background:#000}
+.play{background:var(--grad);border:0;color:#14051c}.play:hover{color:#14051c;filter:brightness(1.08)}
 dialog p{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
 dialog button{position:fixed;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,15,30,.9);font-size:22px}
 
@@ -259,6 +262,7 @@ body.en [data-fr]{display:none!important}
   <symbol id="gh" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></symbol>
   <symbol id="li" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
   <linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#ff5c9e"/></linearGradient>
 </svg>
 
@@ -301,10 +305,10 @@ body.en [data-fr]{display:none!important}
 
 <div class="wrap rv">
   <div class="stats">
-    <div class="stat"><b data-to="10">0</b><span data-fr>projets IA &amp; data</span><span data-en>AI &amp; data projects</span></div>
+    <div class="stat"><b data-to="11">0</b><span data-fr>projets IA &amp; data</span><span data-en>AI &amp; data projects</span></div>
     <div class="stat"><b data-to="0.806" data-dec="3">0</b><span data-fr>AUC du scoring AgentForge</span><span data-en>AgentForge scoring AUC</span></div>
     <div class="stat"><b data-to="0.89" data-dec="2" data-pre="R² ">0</b><span data-fr>meilleur modèle de régression</span><span data-en>best regression model</span></div>
-    <div class="stat"><b data-to="16" data-suf="+">0</b><span data-fr>mois en poste en parallèle du Master</span><span data-en>months working alongside my Master's</span></div>
+    <div class="stat"><b data-to="17" data-suf="+">0</b><span data-fr>mois en poste en parallèle du Master</span><span data-en>months working alongside my Master's</span></div>
   </div>
 </div>
 <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
@@ -334,8 +338,8 @@ body.en [data-fr]{display:none!important}
     <p data-en>I'm doing a Master's of Excellence in AI at the <strong>Faculty of Sciences Ben M'Sik</strong> (Hassan II University, Casablanca). What drives me is turning a model into a <strong>usable tool</strong>: an API, an interface, a pipeline that runs and can be audited.</p>
     <p data-fr>Mes terrains de jeu : les <strong>systèmes multi-agents</strong>, le <strong>RAG</strong> avec recherche hybride, le <strong>machine learning explicable</strong> et le <strong>data engineering</strong>. J'aime les projets ancrés au Maroc : droit pénal en darija, annonces Avito, petits commerçants.</p>
     <p data-en>My playground: <strong>multi-agent systems</strong>, <strong>RAG</strong> with hybrid search, <strong>explainable machine learning</strong> and <strong>data engineering</strong>. I love projects rooted in Morocco: criminal law in Darija, Avito listings, small retailers.</p>
-    <p data-fr>En parallèle, je travaille <strong>à temps plein</strong> en relation client depuis plus de 16 mois. J'y ai appris l'organisation, la tenue d'objectifs et l'art d'expliquer clairement des choses techniques.</p>
-    <p data-en>Alongside my studies, I've worked <strong>full-time</strong> in customer service for over 16 months. It taught me organization, hitting targets and how to explain technical things clearly.</p>
+    <p data-fr>En parallèle, je travaille <strong>à temps plein</strong> en relation client depuis plus de 17 mois. J'y ai appris l'organisation, la tenue d'objectifs et l'art d'expliquer clairement des choses techniques.</p>
+    <p data-en>Alongside my studies, I've worked <strong>full-time</strong> in customer service for over 17 months. It taught me organization, hitting targets and how to explain technical things clearly.</p>
   </div>
   <div class="facts rv">
     <div><span data-fr>Basée à</span><span data-en>Based in</span><b>Casablanca, <span data-fr>Maroc</span><span data-en>Morocco</span></b></div>
@@ -397,6 +401,7 @@ body.en [data-fr]{display:none!important}
 
 <footer><div class="wrap"><span>© 2026 Imane Alouani · Casablanca</span><span>imanealouani93@gmail.com</span></div></footer>
 
+<dialog id="vd"><button aria-label="Fermer" id="vdx">×</button><video id="vdv" controls playsinline preload="none"></video></dialog>
 <dialog id="lb"><button aria-label="Fermer" id="lbx">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
 
 <script>
@@ -419,7 +424,9 @@ const CASES=[
   shots:[['agentforge-loop',T("Boucle d'audit","Audit loop")],['agentforge-result',T('Résultat & chemins','Result & paths')],['agentforge-new',T('Nouvel audit','New audit')],['agentforge-model',T('Le modèle audité','Model under audit')],['agentforge-letter',T('Rapport & lettre','Report & letter')]]},
  {c:'genai',y:2025,k:'RAG · NLP · FR / AR / darija',t:'Qanouni',st:T('assistant juridique marocain','Moroccan legal assistant'),
   d:T("Un assistant RAG sur le Code pénal et le Code de procédure pénale marocains. Recherche hybride FAISS + BM25 avec un dictionnaire de synonymes darija et du fuzzy matching, pour retrouver le bon article même quand la question est mal formulée. Chaque réponse cite ses articles.","A RAG assistant over the Moroccan Penal Code and Code of Criminal Procedure. Hybrid FAISS + BM25 search with a Darija synonym map and fuzzy matching finds the right article even from a loosely worded question. Every answer cites its articles."),
-  m:[['3',T('langues : FR, AR, darija','languages: FR, AR, Darija')],['2',T('codes de loi indexés','legal codes indexed')]],
+  role:T("<b>Mon rôle :</b> la collecte et le nettoyage des textes de loi, et la création du jeu de données CSV structuré que l'assistant interroge. Projet à deux.","<b>My part:</b> collecting and cleaning the legal texts, and creating the structured CSV dataset the assistant searches. Two-person project."),
+  m:[[T('1 416','1,416'),T('extraits de loi indexés','indexed legal excerpts')],['3',T('langues : FR, AR, darija','languages: FR, AR, Darija')],['2',T('codes de loi','legal codes')]],
+  video:'media/qanouni-demo.mp4',
   tags:['RAG','FAISS','BM25','Gemini API','Flask','React'],links:[[GH+'imaneXalouani/moroccan-legal-chatbot',T('Code source','Source code')]],
   url:'qanouni · chat',shots:[['qanouni-dark',T('Mode nuit','Night mode')],['qanouni-light',T('Mode jour','Day mode')]]},
  {c:'ml',y:2026,k:'Deep Learning · XAI · Full-stack',t:T('Molecular AI','Molecular AI'),st:T('prédiction moléculaire explicable','explainable molecular prediction'),
@@ -427,6 +434,11 @@ const CASES=[
   m:[['R² 0,890',T('meilleur modèle','best model')],['3',T('architectures comparées','architectures compared')]],
   tags:['PyTorch Geometric','ChemBERTa','RDKit','FastAPI','React','TypeScript'],links:[[GH+'imaneXalouani/gnn-transformer-molecular-property-prediction-',T('Code source','Source code')]],
   url:'molecular-ai · dashboard',shots:[['molecular-dashboard',T('Tableau de bord','Dashboard')],['molecular-training',T('Entraînement','Training')],['molecular-poster',T('Générateur de poster','Poster generator')]]},
+ {c:'ml cv',y:2026,k:T('Deep Learning · Imagerie','Deep Learning · Imaging'),t:T('Fetal Planes','Fetal Planes'),st:T("reconnaissance de plans d'échographie",'ultrasound plane recognition'),
+  d:T("Un classifieur d'échographies fœtales en 6 classes, réalisé pour un test technique. Sept entraînements comparés, évaluation sur des patientes jamais vues pendant l'entraînement, analyse des erreurs avec Grad-CAM, puis export ONNX et TensorRT avec contrôle de l'accord entre les versions.","A 6-class fetal ultrasound classifier built for a technical test. Seven training runs compared, evaluation on patients never seen in training, error analysis with Grad-CAM, then ONNX and TensorRT export with an agreement check between versions."),
+  m:[[T('0,945','0.945'),T('macro-F1 sur le test','macro-F1 on test')],['353',T('patientes de test','test patients')],['100 %',T('accord PyTorch / TensorRT','PyTorch / TensorRT agreement')]],
+  tags:['PyTorch','ConvNeXt','timm','Grad-CAM','ONNX','TensorRT','Gradio'],links:[[GH+'imaneXalouani/deepecho-fetal-planes',T('Code source','Source code')]],
+  url:'fetal-planes · results',shots:[['echo-confusion',T('Matrice de confusion','Confusion matrix'),1],['echo-gradcam',T('Erreurs & Grad-CAM','Errors & Grad-CAM'),1],['echo-curves',T('Entraînement','Training'),1]]},
  {c:'cv',y:2025,k:'Computer Vision · YOLOv8',t:'Carton Compliance Analyzer',st:T("conformité d'entrepôt par vision","warehouse compliance with vision"),
   award:T('★ Prix du projet le plus innovant · ~300 participants','★ Most Innovative Project Award · ~300 participants'),
   d:T("Transforme des photos d'entrepôt en comptage de cartons, contrôles d'empilement (débord, hauteur, alignement) et score de conformité, avec un tableau de bord qui suit l'historique des analyses. Projet à deux.","Turns warehouse photos into carton counts, stacking checks (overhang, height, alignment) and a compliance score, with a dashboard tracking analysis history. Two-person project."),
@@ -473,7 +485,7 @@ $('#cases').innerHTML=CASES.map((p,i)=>`<article class="case" data-c="${p.c}">
   ${p.role?`<p class="role">${p.role}</p>`:''}
   ${p.m.length?`<div class="metrics">${p.m.map(([b,s])=>`<div class="metric"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`:''}
   <div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div>
-  <div class="plinks">${p.links.map(([u,l])=>`<a class="plink" href="${u}"><svg><use href="#gh"/></svg>${l}<svg><use href="#arr"/></svg></a>`).join('')}</div>
+  <div class="plinks">${p.video?`<button class="plink play" data-video="${p.video}"><svg><use href="#play"/></svg>${T('Voir la démo','Watch the demo')}</button>`:''}${p.links.map(([u,l])=>`<a class="plink" href="${u}"><svg><use href="#gh"/></svg>${l}<svg><use href="#arr"/></svg></a>`).join('')}</div>
  </div>
  <div class="vis rv">
   <div class="frame"><div class="bar"><i></i><i></i><i></i><span>${p.url}</span></div>
@@ -496,7 +508,7 @@ $('#minis').innerHTML=MINIS.map(p=>`<article class="mini rv" data-c="${p.c}">
 
 const SK=[
  [T('Agents &amp; IA générative','Agents &amp; GenAI'),'#ff5c9e',['LangGraph','Multi-agents','RAG','LangChain','Ollama','Mistral','Gemini API','Hugging Face','Prompt engineering'],'w3'],
- [T('Machine &amp; Deep Learning','Machine &amp; Deep Learning'),'#9b6bff',['scikit-learn','XGBoost','LightGBM','SHAP','Optuna','PyTorch','PyTorch Geometric','Prophet','YOLOv8','OpenCV'],'w3'],
+ [T('Machine &amp; Deep Learning','Machine &amp; Deep Learning'),'#9b6bff',['scikit-learn','XGBoost','LightGBM','SHAP','Optuna','PyTorch','PyTorch Geometric','Prophet','YOLOv8','OpenCV','ONNX'],'w3'],
  [T('Recherche &amp; vecteurs','Search &amp; vectors'),'#7cc8ff',['FAISS','Chroma','Qdrant','BM25',T('Recherche hybride','Hybrid search')]],
  ['Data','#3ee08f',['SQL','dbt','ETL / ELT','DuckDB','Pandas','Hadoop','MPI','Power BI']],
  [T('Développement','Development'),'#ffb38a',['Python','TypeScript','FastAPI','Flask','React','REST','Streamlit']],
@@ -568,6 +580,12 @@ if(term){term.innerHTML=TL.map(([c,t])=>`<div class="l ${c}">${t}</div>`).join('
 /* filters */
 $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;
  $$('.case,.mini').forEach(c=>{const hit=f==='all'||c.dataset.c.split(' ').includes(f);c.classList.toggle('hide',!hit);if(hit)c.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));if(hit&&c.classList.contains('rv'))c.classList.add('in')})});
+
+/* demo video */
+const vd=$('#vd'),vv=$('#vdv');
+$$('[data-video]').forEach(b=>b.onclick=()=>{vv.src=b.dataset.video;vd.showModal();vv.play().catch(()=>{})});
+vd.addEventListener('close',()=>{vv.pause();vv.removeAttribute('src');vv.load()});
+$('#vdx').onclick=()=>vd.close();vd.onclick=e=>{if(e.target===vd)vd.close()};
 
 /* card spotlight */
 $$('.mini,.skill').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
